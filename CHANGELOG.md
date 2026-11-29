@@ -3,6 +3,17 @@
 Every tag of the registry, newest first. A major version names the
 repositories it will break.
 
+## standards-v7.1.0 (2026-11-29)
+
+Minor: a loosening.
+
+- Mutation testing is off in the TypeScript and Python production
+  templates. It's run by hand before a big release, to harden the unit
+  tests, never by a routine `conform check` such as a pre-push hook or an
+  agent's run. `min_score` (60), `scope` and `base_branch` stay, so a hand
+  run, with `enabled = true` set in the repo's own `[code.mutation_score]`,
+  uses them.
+
 ## standards-v7.0.0 (2026-10-30)
 
 Major: a repository that passed can now fail.

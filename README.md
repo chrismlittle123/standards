@@ -21,11 +21,12 @@ One per language and tier. A repository names exactly one.
 - **internal**: prototype, plus the checks that stop a repository rotting
   quietly: unused code, no silenced checks, stricter compiler flags, and for
   TypeScript no code written twice (clones of 100 tokens or more).
-- **production**: internal, plus an 80% line coverage floor, a mutation score
-  of 60 (the share of small changes to the code its tests catch), a dependency
+- **production**: internal, plus an 80% line coverage floor, a dependency
   audit, no clones of 50 tokens or more, and size and complexity limits
   loose enough to catch only the outliers (complexity 15, 5 arguments);
-  for TypeScript, pinned correctness rules.
+  for TypeScript, pinned correctness rules. Mutation testing (a score of 60:
+  the share of small changes to the code its tests catch) is set up but off,
+  and run by hand before a big release (`standards-v7.1.0`).
 
 The React templates differ from the plain TypeScript ones by React rules
 (hooks, and accessibility at production) and by allowing dynamic route folder

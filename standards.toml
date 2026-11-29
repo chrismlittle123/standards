@@ -16,11 +16,6 @@ scope = "git"
 files = ["**/.env", "**/.env.*", "**/*.pem", "**/*.key", "**/id_rsa*"]
 ignore = ["**/.env.example", "**/*.pub"]
 
-[process.commits]
-enabled = true
-types = ["feat", "fix", "chore", "docs", "refactor", "test", "style", "perf", "ci", "build"]
-max_subject_length = 100
-
 [process.docs]
 enabled = true
 allowlist = ["README.md", "CLAUDE.md", "CHANGELOG.md"]

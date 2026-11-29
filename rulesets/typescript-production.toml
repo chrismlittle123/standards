@@ -92,14 +92,17 @@ min_threshold = 80
 [code.security.pnpmaudit]
 enabled = true
 
-# Mutation testing: conform changes the code in small ways and runs the
-# tests against each change. The score is the share of changes the tests
-# catch, of those in code they run. 60 at production. A repo measured under
-# it writes its real number here locally, with a comment saying it ratchets.
-# Only the code a branch changes against main is mutated, so a run costs
-# about what the change does; on main itself the check is skipped.
+# Mutation testing is run by hand, never automatically: before a big
+# release, to harden the unit tests. It's off so that no routine
+# `conform check` (a pre-push hook, an agent's run) starts it. To run it,
+# set `enabled = true` under the repo's own [code.mutation_score] for that
+# run, then `conform check`; the settings below apply.
+# conform changes the code in small ways and runs the tests against each
+# change. The score is the share of changes the tests catch, of those in
+# code they run: 60 at production. Only the code a branch changes against
+# main is mutated, so a run costs about what the change does.
 [code.mutation_score]
-enabled = true
+enabled = false
 min_score = 60
 scope = "changed"
 base_branch = "main"

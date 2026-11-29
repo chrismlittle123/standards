@@ -56,17 +56,15 @@ ignore = [
   "**/test_*.py", "**/*_test.py", "**/conftest.py", "test/**", "tests/**",
 ]
 
-# Mutation testing is run by hand, never automatically: before a big
-# release, to harden the unit tests. It's off so that no routine
-# `conform check` (a pre-push hook, an agent's run) starts it. To run it,
-# set `enabled = true` under the repo's own [code.mutation_score] for that
-# run, then `conform check`; the settings below apply.
-# conform changes the code in small ways and runs the tests against each
-# change. The score is the share of changes the tests catch, of those in
-# code they run: 60 at production. Only the code a branch changes against
-# main is mutated, so a run costs about what the change does.
+# Mutation testing is run by hand before a big release, to harden the unit
+# tests: `conform check --mutation`. An ordinary check only makes sure the
+# repo can run it (Stryker and a Stryker config; mutmut and an ignored
+# mutants/), and runs nothing. conform changes the code in small ways and
+# runs the tests against each change: the score is the share of changes the
+# tests catch, of those in code they run, 60 at production. Only the code a
+# branch changes against main is mutated. Needs conform 5.0.0.
 [code.mutation_score]
-enabled = false
+enabled = true
 min_score = 60
 scope = "changed"
 base_branch = "main"
@@ -85,3 +83,12 @@ files = [
 ]
 ignore = ["**/.venv/**", "**/.env.example", "**/*.pub"]
 message = "Credentials belong in the environment and build output in .gitignore."
+
+# Documentation in one place: every Markdown file is in docs/ or on this
+# allowlist, so notes, plans and summaries written along the way don't pile
+# up around the repo. A repo whose Markdown is content (a site's pages, a
+# vault) adds its folder as a glob, such as "src/content/**", restating
+# these: a local list replaces this one.
+[process.docs]
+enabled = true
+allowlist = ["README.md", "CLAUDE.md", "AGENTS.md", "CHANGELOG.md"]

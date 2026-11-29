@@ -36,6 +36,10 @@ ignore = [
   "**/test_*.py", "**/*_test.py", "**/conftest.py", "test/**", "tests/**",
 ]
 
+# Known-vulnerable dependencies matter at any tier that's used.
+[code.security.pipaudit]
+enabled = true
+
 [code.security.secrets]
 enabled = true
 scan_mode = "branch"
@@ -50,3 +54,12 @@ files = [
 ]
 ignore = ["**/.venv/**", "**/.env.example", "**/*.pub"]
 message = "Credentials belong in the environment and build output in .gitignore."
+
+# Documentation in one place: every Markdown file is in docs/ or on this
+# allowlist, so notes, plans and summaries written along the way don't pile
+# up around the repo. A repo whose Markdown is content (a site's pages, a
+# vault) adds its folder as a glob, such as "src/content/**", restating
+# these: a local list replaces this one.
+[process.docs]
+enabled = true
+allowlist = ["README.md", "CLAUDE.md", "AGENTS.md", "CHANGELOG.md"]

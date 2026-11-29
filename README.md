@@ -19,14 +19,16 @@ One per language and tier. A repository names exactly one.
   are named consistently. Nothing is lost if it breaks. TypeScript also keeps
   duplicated code under 5%.
 - **internal**: prototype, plus the checks that stop a repository rotting
-  quietly: unused code, no silenced checks, stricter compiler flags, and for
-  TypeScript no code written twice (clones of 100 tokens or more).
-- **production**: internal, plus an 80% line coverage floor, a dependency
-  audit, no clones of 50 tokens or more, and size and complexity limits
-  loose enough to catch only the outliers (complexity 15, 5 arguments);
-  for TypeScript, pinned correctness rules. Mutation testing (a score of 60:
-  the share of small changes to the code its tests catch) is set up but off,
-  and run by hand before a big release (`standards-v7.1.0`).
+  quietly: unused code, no silenced checks, stricter compiler flags, a
+  dependency audit, documentation kept in `docs/`, and for TypeScript no code
+  written twice (clones of 100 tokens or more).
+- **production**: internal, plus an 80% line coverage floor, no clones of 50
+  tokens or more, and size and complexity limits loose enough to catch only
+  the outliers (complexity 15, 5 arguments); for TypeScript, pinned
+  correctness rules. The TypeScript and Python templates also require a repo
+  to be set up for mutation testing (a score of 60: the share of small
+  changes to the code its tests catch), which is run by hand before a big
+  release (`conform check --mutation`).
 
 The React templates differ from the plain TypeScript ones by React rules
 (hooks, and accessibility at production) and by allowing dynamic route folder

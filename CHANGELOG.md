@@ -3,6 +3,26 @@
 Every tag of the registry, newest first. A major version names the
 repositories it will break.
 
+## standards-v8.0.0 (2026-11-29)
+
+Major: a repository that passed can now fail. Needs conform 5.0.0.
+
+- `process.docs` at internal and production: every Markdown file is in
+  `docs/` or on the allowlist (README.md, CLAUDE.md, AGENTS.md,
+  CHANGELOG.md). A repo whose Markdown is content adds its folder as a glob,
+  restating the four.
+- Dependency audits at internal: `code.security.pnpmaudit` in the
+  TypeScript and React internal templates, `code.security.pipaudit` in
+  Python internal.
+- `code.mutation_score` is back on in the TypeScript and Python production
+  templates, as conform 5.0.0 runs it: an ordinary check only checks the
+  repo is set up for it, and `conform check --mutation` runs it by hand.
+- Breaks on moving the pin, until each adds what it lacks: standards-kit (a
+  Stryker config; 6 docs files), band-website (15), capoeira-website (49),
+  life-admin (38), guitar (110), my-site (1), personal-vault (825), pedantic,
+  cv-builder (npm, so no `pnpm audit`), decoupling-tracker and personal-vault
+  (pip-audit not installed).
+
 ## standards-v7.1.0 (2026-11-29)
 
 Minor: a loosening.
